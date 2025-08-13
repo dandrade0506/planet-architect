@@ -1,0 +1,309 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="en">\
+<head>\
+  <meta charset="UTF-8" />\
+  <meta name="viewport" content="width=device-width, initial-scale=1" />\
+  <title>Planet Architect: Terraform & Thrive</title>\
+  <style>\
+    :root\{\
+      --bg:#0b1020;           /* deep space */\
+      --card:#121935;         /* panel */\
+      --ink:#e6ecff;          /* text */\
+      --muted:#9db0ff;        /* secondary */\
+      --accent:#71f7d2;       /* callouts */\
+      --accent-2:#ffd166;     /* badges */\
+      --danger:#ff7b7b;       /* alerts */\
+      --success:#5cf06b;      /* success */\
+    \}\
+    *\{box-sizing:border-box\}\
+    html,body\{margin:0;height:100%;background:radial-gradient(1200px 600px at 80% -10%,#1a2250 0%,#0b1020 55%,#070a18 100%);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial\}\
+    a\{color:var(--accent)\}\
+    .container\{max-width:1100px;margin:0 auto;padding:24px\}\
+    header\{\
+      position:sticky;top:0;z-index:5;background:rgba(7,10,24,.75);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)\
+    \}\
+    .nav\{display:flex;gap:16px;align-items:center;justify-content:space-between\}\
+    .brand\{display:flex;gap:10px;align-items:center\}\
+    .brand .logo\{width:34px;height:34px;border-radius:10px;background:conic-gradient(from 210deg,var(--accent),#6aa8ff,var(--accent-2));box-shadow:0 0 18px rgba(113,247,210,.35)\}\
+    .brand h1\{font-size:18px;margin:0;font-weight:700;letter-spacing:.3px\}\
+    nav ul\{display:flex;gap:12px;list-style:none;margin:0;padding:0;flex-wrap:wrap\}\
+    nav a\{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink);opacity:.9\}\
+    nav a:hover,nav a.active\{background:rgba(255,255,255,.08)\}\
+\
+    .hero\{padding:56px 0 28px;background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300"><defs><radialGradient id="g" cx="70%" cy="30%" r="70%"><stop offset="0" stop-color="%2371f7d2" stop-opacity="0.25"/><stop offset="1" stop-color="%230b1020" stop-opacity="0"/></radialGradient></defs><rect width="100%" height="100%" fill="url(%23g)"/></svg>') no-repeat center/cover\}\
+    .hero h2\{font-size:42px;line-height:1.15;margin:8px 0 10px\}\
+    .hero p\{max-width:800px;color:var(--muted);margin:0 0 18px\}\
+    .cta-row\{display:flex;gap:12px;flex-wrap:wrap\}\
+    .btn\{border:1px solid rgba(255,255,255,.2);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));color:var(--ink);padding:10px 14px;border-radius:12px;text-decoration:none;font-weight:600;display:inline-flex;gap:8px;align-items:center\}\
+    .btn.primary\{border-color:transparent;background:linear-gradient(180deg,var(--accent),#4bd6b6);color:#0b1020\}\
+    .btn.badge\{background:rgba(255,255,255,.06);border-style:dashed\}\
+\
+    .grid\{display:grid;gap:18px\}\
+    @media (min-width:800px)\{.grid.cols-3\{grid-template-columns:repeat(3,1fr)\}.grid.cols-2\{grid-template-columns:repeat(2,1fr)\}\}\
+    .card\{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.2)\}\
+    .card h3\{margin:0 0 8px;font-size:20px\}\
+    .kpi\{display:flex;gap:12px;align-items:center\}\
+    .kpi .dot\{width:10px;height:10px;border-radius:50%;background:var(--accent)\}\
+\
+    section\{scroll-margin-top:80px;padding:28px 0\}\
+    section h2\{font-size:28px;margin:0 0 6px\}\
+    .muted\{color:var(--muted)\}\
+\
+    .pill\{display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);font-size:12px;color:var(--muted);margin-right:6px\}\
+\
+    .list\{margin:0;padding-left:18px\}\
+\
+    .badge\{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:linear-gradient(180deg,#ffd166,#f7b447);color:#2c1a00;font-weight:700\}\
+\
+    .accordion details\{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px\}\
+    .accordion details+details\{margin-top:10px\}\
+    .accordion summary\{cursor:pointer;font-weight:700\}\
+\
+    footer\{padding:32px 0;color:var(--muted);border-top:1px solid rgba(255,255,255,.08)\}\
+\
+    /* simple media placeholders */\
+    .media-ph\{background:linear-gradient(135deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px dashed rgba(255,255,255,.2);border-radius:16px;display:grid;place-items:center;min-height:160px;color:var(--muted)\}\
+  </style>\
+</head>\
+<body>\
+  <header>\
+    <div class="container nav">\
+      <div class="brand"><div class="logo"></div><h1>Planet Architect</h1></div>\
+      <nav>\
+        <ul>\
+          <li><a href="#home" class="active">Home</a></li>\
+          <li><a href="#overview">Overview</a></li>\
+          <li><a href="#gameplay">Gameplay</a></li>\
+          <li><a href="#gamification">Gamification</a></li>\
+          <li><a href="#classroom">Classroom</a></li>\
+          <li><a href="#media">Media</a></li>\
+        </ul>\
+      </nav>\
+    </div>\
+  </header>\
+\
+  <main id="home" class="hero">\
+    <div class="container">\
+      <span class="pill">STEAM Learning</span>\
+      <span class="pill">Simulation \'b7 Strategy \'b7 Creative Builder</span>\
+      <h2>Terraform & Thrive<br/>Build. Balance. Breathe Life into Worlds.</h2>\
+      <p>Welcome to <strong>Planet Architect: Terraform & Thrive</strong>, an educational simulation that blends Science, Technology, Engineering, Art, and Mathematics. As a member of the Interstellar Habitat Corps, your mission is to transform a barren exoplanet into a thriving, self\uc0\u8209 sustaining world\'97balancing ecosystems, engineering infrastructure, and mastering renewable energy.</p>\
+      <div class="cta-row">\
+        <a class="btn primary" href="#overview">Start the Mission</a>\
+        <a class="btn" href="#classroom">Teacher Resources</a>\
+        <span class="btn badge">Habitability Index \uc0\u8805  90% to win</span>\
+      </div>\
+\
+      <section aria-label="quick kpis" style="padding-top:22px">\
+        <div class="grid cols-3">\
+          <div class="card kpi"><span class="dot"></span><div><strong>Grades 6\'9612</strong><div class="muted">Flexible for older learners</div></div></div>\
+          <div class="card kpi"><span class="dot" style="background:var(--success)"></span><div><strong>Aligned to STEAM</strong><div class="muted">Science \'95 Tech \'95 Engineering \'95 Art \'95 Math</div></div></div>\
+          <div class="card kpi"><span class="dot" style="background:var(--accent-2)"></span><div><strong>Single or Co\uc0\u8209 op</strong><div class="muted">Solo play or team\u8209 based classrooms</div></div></div>\
+        </div>\
+      </section>\
+    </div>\
+  </main>\
+\
+  <section id="overview">\
+    <div class="container">\
+      <h2>Game Overview</h2>\
+      <p class="muted">Core concept, learning objectives, and audience at a glance.</p>\
+      <div class="grid cols-3">\
+        <div class="card">\
+          <h3>Core Concept</h3>\
+          <p>Players balance planetary systems\'97atmosphere, water, energy, biodiversity\'97while overcoming cosmic challenges to reach a high <em>Habitability Index</em>.</p>\
+        </div>\
+        <div class="card">\
+          <h3>Learning Objectives</h3>\
+          <ul class="list">\
+            <li><strong>Science:</strong> Ecosystems, carbon cycle, planetary systems.</li>\
+            <li><strong>Technology:</strong> Renewable energy, data\uc0\u8209 driven design.</li>\
+            <li><strong>Engineering:</strong> Infrastructure planning & optimization.</li>\
+            <li><strong>Art:</strong> Terrain, flora, and fauna design.</li>\
+            <li><strong>Math:</strong> Budgets, ratios, efficiency calculations.</li>\
+          </ul>\
+        </div>\
+        <div class="card">\
+          <h3>Target Audience</h3>\
+          <p>Designed for grades 6\'9612. Perfect for science/STEAM classes, after\uc0\u8209 school clubs, and independent learners. Difficulty scales with optional constraints.</p>\
+        </div>\
+      </div>\
+    </div>\
+  </section>\
+\
+  <section id="gameplay">\
+    <div class="container">\
+      <h2>Gameplay</h2>\
+      <p class="muted">From first scan to flourishing biosphere.</p>\
+      <div class="grid cols-2">\
+        <div class="card">\
+          <h3>Gameplay Loop</h3>\
+          <ol class="list">\
+            <li><strong>Start:</strong> Receive a procedurally generated planet (temperature, gravity, atmosphere, terrain).</li>\
+            <li><strong>Explore:</strong> Scan regions for geological, atmospheric, and hydrological data.</li>\
+            <li><strong>Terraform:</strong> Build oxygen generators, water purifiers, solar/wind farms; seed pioneer plants.</li>\
+            <li><strong>Balance:</strong> Introduce fauna, manage food webs, and stabilize climate.</li>\
+            <li><strong>Win:</strong> Reach Habitability Index \uc0\u8805  90% with stable metrics.</li>\
+          </ol>\
+        </div>\
+        <div class="card">\
+          <h3>Challenges & Events</h3>\
+          <ul class="list">\
+            <li>Meteor storms and radiation bursts</li>\
+            <li>Dust seasons and sudden climate shifts</li>\
+            <li>Resource scarcity and ecological collapse risks</li>\
+          </ul>\
+          <div class="badge" style="margin-top:8px">Crisis Commander: survive 3 disasters without extinctions</div>\
+        </div>\
+      </div>\
+\
+      <div class="grid cols-3" style="margin-top:18px">\
+        <div class="card">\
+          <h3>Win Conditions</h3>\
+          <ul class="list">\
+            <li>Balanced O\uc0\u8322 , H\u8322 O, biodiversity, and temperature</li>\
+            <li>\uc0\u8805  80% renewable energy mix</li>\
+            <li>No species extinction in last 10 cycles</li>\
+          </ul>\
+        </div>\
+        <div class="card">\
+          <h3>Tech Progression</h3>\
+          <ul class="list">\
+            <li>Tier 1: Solar, wind, basic water reclamation</li>\
+            <li>Tier 2: Geothermal, storage, advanced irrigation</li>\
+            <li>Tier 3: Carbon scrubbing, climate regulators, AI analytics</li>\
+          </ul>\
+        </div>\
+        <div class="card">\
+          <h3>Metrics (Sample)</h3>\
+          <ul class="list">\
+            <li>Energy: production vs. load (kWh)</li>\
+            <li>Water: availability vs. demand (ML)</li>\
+            <li>Ecosystem: biodiversity index (0\'96100)</li>\
+            <li>Climate stability (\uc0\u963  of temp over cycles)</li>\
+          </ul>\
+        </div>\
+      </div>\
+    </div>\
+  </section>\
+\
+  <section id="gamification">\
+    <div class="container">\
+      <h2>Gamification</h2>\
+      <p class="muted">Motivation and mastery pathways.</p>\
+      <div class="grid cols-3">\
+        <div class="card">\
+          <h3>XP & Levels</h3>\
+          <p>Earn XP for milestones: first water cycle, first stable biome, full renewable grid. Levels unlock new build options and scenarios.</p>\
+        </div>\
+        <div class="card">\
+          <h3>Badges</h3>\
+          <ul class="list">\
+            <li><strong>Eco\uc0\u8209 Engineer:</strong> 100% renewable energy</li>\
+            <li><strong>Biodiversity Champion:</strong> 20+ species</li>\
+            <li><strong>Crisis Commander:</strong> 3 disasters without extinctions</li>\
+          </ul>\
+        </div>\
+        <div class="card">\
+          <h3>Leaderboards (Optional)</h3>\
+          <p>Compare <em>Habitability Index</em> across classes or teams. Privacy\uc0\u8209 friendly with anonymous team IDs.</p>\
+        </div>\
+      </div>\
+    </div>\
+  </section>\
+\
+  <section id="classroom">\
+    <div class="container">\
+      <h2>Classroom Integration</h2>\
+      <p class="muted">Assessment hooks and cross\uc0\u8209 curricular links.</p>\
+      <div class="grid cols-2">\
+        <div class="card">\
+          <h3>Assessment Tools</h3>\
+          <ul class="list">\
+            <li>In\uc0\u8209 game quizzes after milestones</li>\
+            <li>Design reports with scientific justification</li>\
+            <li>Peer review of planetary builds</li>\
+          </ul>\
+        </div>\
+        <div class="card">\
+          <h3>Cross\uc0\u8209 Curricular Links</h3>\
+          <ul class="list">\
+            <li>Environmental science research mini\uc0\u8209 labs</li>\
+            <li>Art & design: flora/fauna concepting</li>\
+            <li>Math: optimization and ratio challenges</li>\
+          </ul>\
+        </div>\
+      </div>\
+\
+      <div class="accordion" style="margin-top:16px">\
+        <details>\
+          <summary>Lesson Idea: Energy Mix Optimization (45\'9660 min)</summary>\
+          <p>Students are given a fixed budget and environmental constraints. They must reach \uc0\u8805  80% renewables while keeping total load served \u8805  95%.</p>\
+        </details>\
+        <details>\
+          <summary>Lesson Idea: Build a Balanced Biome (45\'9660 min)</summary>\
+          <p>Teams select producer/consumer/decomposer cards and simulate food\uc0\u8209 web stability over 10 cycles.</p>\
+        </details>\
+        <details>\
+          <summary>Lesson Idea: Climate Stability Data Dive (30\'9645 min)</summary>\
+          <p>Analyze temperature variance (\uc0\u963 ) and propose infrastructure changes to reduce volatility by 20%.</p>\
+        </details>\
+      </div>\
+    </div>\
+  </section>\
+\
+  <section id="media">\
+    <div class="container">\
+      <h2>Media & Downloads</h2>\
+      <p class="muted">Swap these placeholders with your own images and files.</p>\
+      <div class="grid cols-3">\
+        <div class="media-ph">Image Placeholder \'96 Concept Art</div>\
+        <div class="media-ph">Image Placeholder \'96 Before / After</div>\
+        <div class="media-ph">Image Placeholder \'96 Habitability Meter</div>\
+      </div>\
+\
+      <div class="grid cols-2" style="margin-top:18px">\
+        <div class="card">\
+          <h3>Sample Files</h3>\
+          <ul class="list">\
+            <li><a href="#">Teacher's Guide (PDF)</a></li>\
+            <li><a href="#">Habitability Index Sheet (Spreadsheet)</a></li>\
+            <li><a href="#">Badge Icon Pack (PNG)</a></li>\
+          </ul>\
+        </div>\
+        <div class="card">\
+          <h3>Attribution</h3>\
+          <p>\'a9 2025 Planet Architect Educational Initiative. This page is a template for educational use. Replace placeholder media with your own assets.</p>\
+        </div>\
+      </div>\
+    </div>\
+  </section>\
+\
+  <footer>\
+    <div class="container">\'a9 2025 Planet Architect Educational Initiative | Designed for STEAM Learning</div>\
+  </footer>\
+\
+  <script>\
+    // basic active\uc0\u8209 link state on scroll\
+    const sections = [...document.querySelectorAll('section, main.hero')];\
+    const links = [...document.querySelectorAll('nav a')];\
+    const byId = id => document.querySelector(`[id="$\{id\}"]`);\
+    const handler = () => \{\
+      let top = window.scrollY + 90;\
+      let current = sections.findLast(s => s.offsetTop <= top);\
+      if(!current) return;\
+      links.forEach(a=>a.classList.toggle('active', a.getAttribute('href') === `#$\{current.id\}`));\
+    \};\
+    document.addEventListener('scroll', handler, \{passive:true\});\
+    handler();\
+  </script>\
+</body>\
+</html>\
+}
